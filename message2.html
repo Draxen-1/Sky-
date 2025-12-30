@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LORDDEMONDARKSEID CDM AND S.C.D.M⁵⁰³</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --neon: #00ff9c;
+  --bg: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background: var(--bg);
+  color: var(--neon);
+  overflow-x: hidden;
+}
+
+/* ===== MATRIX ===== */
+#matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+/* ===== LOGO BACKGROUND ===== */
+.background-logo {
+  position: fixed;
+  inset: 0;
+  background: url("logo.png") center/contain no-repeat;
+  opacity: 0.07;
+  filter: blur(2px);
+  z-index: 1;
+}
+
+/* ===== CONTENT ===== */
+main {
+  position: relative;
+  z-index: 2;
+  padding: 60px 10%;
+  backdrop-filter: blur(4px);
+}
+
+section {
+  margin-bottom: 60px;
+  border-left: 2px solid var(--neon);
+  padding-left: 20px;
+}
+
+h1, h2 {
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.4rem; }
+
+p {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* ===== GLITCH TITLES ===== */
+.glitch {
+  position: relative;
+  animation: glitch-flicker 2.5s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  color: #00ffaa;
+  animation: glitch-top 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  color: #00ff00;
+  animation: glitch-bottom 1.8s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-top {
+  0% { clip-path: inset(0 0 90% 0); transform: translate(-2px,-2px); }
+  50% { clip-path: inset(0 0 20% 0); transform: translate(2px,2px); }
+  100% { clip-path: inset(0 0 60% 0); transform: translate(-1px,1px); }
+}
+
+@keyframes glitch-bottom {
+  0% { clip-path: inset(80% 0 0 0); transform: translate(2px,2px); }
+  50% { clip-path: inset(20% 0 0 0); transform: translate(-2px,-2px); }
+  100% { clip-path: inset(40% 0 0 0); transform: translate(1px,-1px); }
+}
+
+@keyframes glitch-flicker {
+  0%,100% { opacity:1; }
+  92% { opacity:.8; }
+  95% { opacity:.3; }
+  97% { opacity:1; }
+}
+
+/* ===== SIGNATURE ===== */
+.signature {
+  text-align: center;
+  margin-top: 80px;
+  opacity: .85;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="background-logo"></div>
+
+<main>
+
+<section>
+  
+<section>
+  <h2 class="glitch" data-text="MES OEUVRES">MES OEUVRES</h2>
+  <p>
+   🔱110 GROUPES PRIS EN OTAGE POUR LA CDM, ET ENVIRON 90 GROUPES PURGER POUR LA CDM, UN TOTAL DE 200 GROUPES CONQUIS POUR LA GRANDE FAMILLE CDM. CRÉATION DE NOMBREUSE APK POUR LA CDM, DONT L'UN D'ENTRE PORTE LE NOM DE CHECK BAN CDM, CRÉATION DE VIRUS POUR LA CDM, CRÉATION DE NOMBREUSE GROUPES VIBE POUR LA CDM, RÉCRUTEMENT DE 25 PERSONNES ET APPRENTISSAGE D'HACKING POUR LA CDM, DE NOMBREUSE GROUPES OFF PAR DES BUG POUR LA CDM,  DE NOMBREUSE NUMBER OFF ET SPAM POUR LA FAMILLE CDM, 4 CLAN ANNÉANTIRE POUR LA CDM, ET POUR FINIR LA CRÉATION TOUT LES DÉSCRIPTIONS DE LA CDM.⚜️
+
+🔱QUE LE NOM DE LORD DEMON DARKSEID PREMIER DU NOM CONQUÉRANT DE LA TECHNOLOGIE ET DE LA PURGE GLOIRE ET HONNEUR À MON NOM.⚜️ 
+  </p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="Voici quatres de mes citations:">Voici quatres de mes citations:</h2>
+  <p>
+ 🍷Remper au côté d'un être supérieur que vous ne vous mes pas en valeur pour autant.🍷
+
+🍷Ce qu'on croire être réel est le fruit de votre imagination.🍷
+
+🍷Un homme qui a peure de faire quelque chose , il souffre déjà de ce qu'il a peure.🍷
+
+🍷L'AMOUR PEUT BATIR UNE EMPIRE IL PEUT AUSSI LA DÉTRUIRE.🍷
+  </p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="LA VRAIE PURGE">LA VRAIE PURGE</h2>
+  <p>
+    La purge n’était pas un jeu. C’était l’apocalypse numérique. Des atrocités en mon nom et autres anciens. Pas du blabla que vous faisiez aujourd'hui.
+  </p>
+</section>
+
+<section>
+  
+  </p>
+</section>
+
+<div class="signature">
+  <p>— DARKSEID CDM S.C.D.M⁵⁰³ AND CDM </p>
+  <p><em>Hacker²⁰⁶⁶</em></p>
+</div>
+
+</main>
+
+<!-- ===== AUDIO ===== -->
+<audio id="glitchSound" preload="auto">
+  <source src="glitch.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== MATRIX ===== */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const letters = "01SKY503█▒░";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = fontSize + "px monospace";
+
+  drops.forEach((y,i) => {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, y*fontSize);
+    if (y*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  });
+}
+
+setInterval(drawMatrix, 50);
+
+onresize = () => {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+};
+
+/* ===== GLITCH SOUND ===== */
+const glitchSound = document.getElementById("glitchSound");
+glitchSound.volume = 0.15;
+
+document.querySelectorAll(".glitch").forEach(el => {
+  el.addEventListener("mouseenter", playGlitch);
+  el.addEventListener("touchstart", playGlitch);
+});
+
+function playGlitch() {
+  glitchSound.currentTime = 0;
+  glitchSound.play();
+}
+
+/* unlock mobile audio */
+document.addEventListener("click", () => {
+  glitchSound.play().then(() => {
+    glitchSound.pause();
+    glitchSound.currentTime = 0;
+  });
+}, { once: true });
+</script>
+
+</body>
+</html>

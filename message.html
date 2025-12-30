@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+
+<title>SKY PLUG S.C.D.M 503</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --neon: #00ff9c;
+  --bg: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background: var(--bg);
+  color: var(--neon);
+  overflow-x: hidden;
+}
+
+/* ===== MATRIX ===== */
+#matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+/* ===== LOGO BACKGROUND ===== */
+.background-logo {
+  position: fixed;
+  inset: 0;
+  background: url("logo.png") center/contain no-repeat;
+  opacity: 0.07;
+  filter: blur(2px);
+  z-index: 1;
+}
+
+/* ===== CONTENT ===== */
+main {
+  position: relative;
+  z-index: 2;
+  padding: 60px 10%;
+  backdrop-filter: blur(4px);
+}
+
+section {
+  margin-bottom: 60px;
+  border-left: 2px solid var(--neon);
+  padding-left: 20px;
+}
+
+h1, h2 {
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.4rem; }
+
+p {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* ===== GLITCH TITLES ===== */
+.glitch {
+  position: relative;
+  animation: glitch-flicker 2.5s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  color: #00ffaa;
+  animation: glitch-top 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  color: #00ff00;
+  animation: glitch-bottom 1.8s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-top {
+  0% { clip-path: inset(0 0 90% 0); transform: translate(-2px,-2px); }
+  50% { clip-path: inset(0 0 20% 0); transform: translate(2px,2px); }
+  100% { clip-path: inset(0 0 60% 0); transform: translate(-1px,1px); }
+}
+
+@keyframes glitch-bottom {
+  0% { clip-path: inset(80% 0 0 0); transform: translate(2px,2px); }
+  50% { clip-path: inset(20% 0 0 0); transform: translate(-2px,-2px); }
+  100% { clip-path: inset(40% 0 0 0); transform: translate(1px,-1px); }
+}
+
+@keyframes glitch-flicker {
+  0%,100% { opacity:1; }
+  92% { opacity:.8; }
+  95% { opacity:.3; }
+  97% { opacity:1; }
+}
+
+/* ===== SIGNATURE ===== */
+.signature {
+  text-align: center;
+  margin-top: 80px;
+  opacity: .85;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="background-logo"></div>
+
+<main>
+
+<section>
+  <h1>LEÇON D'HISTOIRE POUR LES MOUCHERONS DU DIGITAL ET DE LA PURGE. </h1>
+    
+  <p><em>Un ancien parle, les nouvelles générations tremblent.</em></p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="INTRODUCTION">INTRODUCTION</h2>
+  <p>
+    À tous les pseudo-hackers de 2023-2025… un fantôme du game revient hanter vos forums. Preparez-vous les enfants 2023 à nos jours. Le Règne des deux Monarques retabliront.
+  </p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="IDENTITÉ">IDENTITÉ</h2>
+  <p>
+    Sky Plug CDM le seul et unique Seigneur Supreme Des Tenebres. Chef et père fondateur du S.C.D.M⁵⁰³(Silent Codebreaker MasterMind⁵⁰³. )
+  </p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="LA VRAIE PURGE">LA VRAIE PURGE</h2>
+  <p>
+    La purge n’était pas un jeu. C’était l’apocalypse numérique. Des atrocités en mon nom et autres anciens. Pas du blabla que vous faisiez aujourd'hui.
+  </p>
+</section>
+
+<section>
+  <h2 class="glitch" data-text="AVERTISSEMENT">AVERTISSEMENT</h2>
+  <p>
+    Si 503 clignote dans vos logs… éteignez tout.Prie Sky et confesse devant lui pour te delivrer car tout les novices de 2023 à 2025 qui ose derespecter mon nom sera executé sur le champs.
+    Je retablirai l'ordre et le respect quiconque oppose meurt.
+  </p>
+</section>
+
+<div class="signature">
+  <p>— SKY PLUG S.C.D.M⁵⁰³</p>
+  <p><em>Hacker²³⁰⁸</em></p>
+</div>
+
+</main>
+
+<!-- ===== AUDIO ===== -->
+<audio id="glitchSound" preload="auto">
+  <source src="glitch.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== MATRIX ===== */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const letters = "01SKY503█▒░";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#00ff9c";
+  ctx.font = fontSize + "px monospace";
+
+  drops.forEach((y,i) => {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, y*fontSize);
+    if (y*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  });
+}
+
+setInterval(drawMatrix, 50);
+
+onresize = () => {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+};
+
+/* ===== GLITCH SOUND ===== */
+const glitchSound = document.getElementById("glitchSound");
+glitchSound.volume = 0.15;
+
+document.querySelectorAll(".glitch").forEach(el => {
+  el.addEventListener("mouseenter", playGlitch);
+  el.addEventListener("touchstart", playGlitch);
+});
+
+function playGlitch() {
+  glitchSound.currentTime = 0;
+  glitchSound.play();
+}
+
+/* unlock mobile audio */
+document.addEventListener("click", () => {
+  glitchSound.play().then(() => {
+    glitchSound.pause();
+    glitchSound.currentTime = 0;
+  });
+}, { once: true });
+</script>
+
+</body>
+</html>

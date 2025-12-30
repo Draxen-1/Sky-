@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+ 
+
+  <title>CDM - Confrérie Dark Mafia</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+      color: #00ff99;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      overflow-y: auto; /* ✅ SCROLL */
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -2;
+    }
+
+    .container {
+      margin: 80px auto;
+      padding: 40px;
+      width: 80%;
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid #00ff99;
+      border-radius: 12px;
+      box-shadow: 0 0 25px #00ff99;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      margin-bottom: 30px;
+    }
+
+    .buttons a {
+      display: block;
+      margin: 12px auto;
+      padding: 12px;
+      width: 260px;
+      border: 1px solid #00ff99;
+      color: #00ff99;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+  <h1>⚡ CDM – Confrérie Dark Mafia ⚡</h1>
+
+  <p class="intro">
+    Une légende numérique née du chaos.<br>
+    La confrérie gravée dans les lignes de code du destin
+  </p>
+
+  <h2>👑 Légendes numériques</h2>
+
+  <div class="buttons">
+    <a href="sky.html">Sky Plug CDM — Chef Suprême</a>
+    <a href="message.html">Message de Sky Plug</a>
+    <a href="darkseid.html">Darkseid CDM — Seigneur Démon</a>
+    <a href="message2.html">Message de Darkseid</a>
+  </div>
+
+  <footer>DEV: SKY PLUG CDM⁵⁰³ | HACKER2308</footer>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01CDM☠⚡".split("");
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = Array.from({ length: columns }).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#00ff99";
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+
+setInterval(drawMatrix, 35);
+</script>
+
+</body>
+</html>
